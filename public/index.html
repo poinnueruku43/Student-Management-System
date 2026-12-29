@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <h2>StudentHub</h2>
+
+            <nav>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#students">Students</a>
+                <a href="#addStudent">Add Student</a>
+                <a href="#attendance">Attendance</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1>Student Management</h1>
+                    <p>Manage your college student records</p>
+                </div>
+
+                <button onclick="showAddForm()">
+                    + Add Student
+                </button>
+            </header>
+
+            <section id="dashboard" class="stats">
+
+                <div class="stat-card">
+                    <p>Total Students</p>
+                    <h2 id="totalStudents">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Departments</p>
+                    <h2 id="totalDepartments">0</h2>
+                </div>
+
+            </section>
+
+            <section id="addStudent" class="form-section">
+
+                <h2 id="formTitle">Add New Student</h2>
+
+                <form id="studentForm">
+
+                    <input type="hidden" id="studentId">
+
+                    <div class="form-grid">
+
+                        <div>
+                            <label>Student Name</label>
+                            <input
+                                type="text"
+                                id="name"
+                                placeholder="Enter student name"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Register Number</label>
+                            <input
+                                type="text"
+                                id="registerNumber"
+                                placeholder="Enter register number"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Department</label>
+                            <select id="department" required>
+                                <option value="">Select Department</option>
+                                <option>Computer Science</option>
+                                <option>Computer Applications</option>
+                                <option>Information Technology</option>
+                                <option>Commerce</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Year</label>
+                            <select id="year" required>
+                                <option value="">Select Year</option>
+                                <option value="1">First Year</option>
+                                <option value="2">Second Year</option>
+                                <option value="3">Third Year</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label>Email</label>
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="Enter email"
+                                required
+                            >
+                        </div>
+
+                        <div>
+                            <label>Phone Number</label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                pattern="[0-9]{10}"
+                                maxlength="10"
+                                placeholder="10 digit phone number"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" id="submitButton">
+                            Save Student
+                        </button>
+
+                        <button
+                            type="button"
+                            class="cancel-button"
+                            onclick="resetForm()"
+                        >
+                            Cancel
+                        </button>
+                    </div>
+
+                </form>
+
+            </section>
+
+            <section id="students" class="table-section">
+
+                <div class="table-heading">
+                    <h2>Student Records</h2>
+
+                    <input
+                        type="search"
+                        id="searchInput"
+                        placeholder="Search students..."
+                    >
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Register No.</th>
+                                <th>Department</th>
+                                <th>Year</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </div>
+
+            </section>
+<!-- Attendance Section Start -->
+
+<section id="attendance" class="form-section">
+
+    <h2>Student Attendance</h2>
+
+    <div>
+        <label>Select Date</label>
+
+        <input
+            type="date"
+            id="attendanceDate"
+        >
+
+        <button
+            type="button"
+            onclick="loadAttendance()"
+        >
+            View Attendance
+        </button>
+    </div>
+
+    <h3>Mark Attendance</h3>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student Name</th>
+                    <th>Register Number</th>
+                    <th>Attendance Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="attendanceTableBody">
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <button
+        type="button"
+        onclick="saveAttendance()"
+    >
+        Save Attendance
+    </button>
+
+    <h2>Attendance Report</h2>
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <p>Present Students</p>
+            <h2 id="presentCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Absent Students</p>
+            <h2 id="absentCount">0</h2>
+        </div>
+
+    </div>
+
+    <h3>Present Students List</h3>
+
+    <ul id="presentList"></ul>
+
+    <h3>Absent Students List</h3>
+
+    <ul id="absentList"></ul>
+
+</section>
+
+<!-- Attendance Section End -->
+        </main>
+
+    </div>
+
+    <script src="script.js"></script>
+    <script src="attendance.js"></script>
+</body>
+</html>
